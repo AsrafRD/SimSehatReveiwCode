@@ -120,16 +120,14 @@ public function getJadwalKunjunganbyID(Request $request, $id)
     $this->authorize('view', $jadwal);
     // ...
 }
-```
 
 ---
 
 ## 4. Kritik terhadap usulan AI
 
-1. **Masalah Mass Assignment (Sangat Fatal):** Memasukkan `created_by` ke dalam array `$fillable` di model. Ini celah keamanan parah. Jika ada petugas yang sengaja mengirimkan `"created_by": "<UUID_PETUGAS_LAIN>"` di JSON Payload ketika _create_ data. Karena `$fillable`, database akan menerima dan petugas tersebut berhasil memasukkan data atas nama orang lain. Field ini seharusnya diset murni dari sisi server (via `$request->user()->id`), jangan pernah diekspos ke sisi klien.
-2. **Ngga Mikirin Nasib Data Lama (Backward Compatibility):** AI nyaranin kolom baru ini pakai `nullable()`, ini bener sih karena datanya udah ada. Tapi di kode Policy-nya, dia nulis kaku `$jadwal->created_by === $user->id`. Terus gimana nasib ribuan data jadwal lama yang kolom `created_by`-nya masih `null`? Ya keblokir total. Staf biasa ngga bakal bisa ngakses data lama itu lagi. AI nya lupa bikin penanganan buat data _null_ atau _fallback_ logic nya.
-3. **Kurang Paham Konteks Operasional (Alur Business):** AI mikirnya "kepemilikan data" itu per individu (kayak postingan sosmed). Padahal kan di rumah sakit, petugas shift pagi yang bikin pendaftaran, terus petugas shift malam yang ngurus sisanya. Kalau dilock cuma buat _creator_-nya aja, operasional pendaftaran bisa macet total pas ganti shift. Seharusnya konsep kepemilikan datanya dibikin per "Unit/Departemen", bukan per individu.
+**Masalah Mass Assignment (Sangat Fatal):** Memasukkan `created_by` ke dalam array `$fillable` di model. Ini celah keamanan parah. Jika ada petugas yang sengaja mengirimkan `"created_by": "<UUID_PETUGAS_LAIN>"` di JSON Payload ketika _create_ data. Karena `$fillable`, database akan menerima dan petugas tersebut berhasil memasukkan data atas nama orang lain. Field ini seharusnya diset murni dari sisi server (via `$request->user()->id`), jangan pernah diekspos ke sisi klien.
 
 ## 5. AI Tools yang saya gunakan
 
 Untuk melakukan review kode ini, saya menggunakan gemini untuk brainstorm terkait soal dan menghasilkan agents.md, lalu kemudian saya menggunakan AI Agent (Google Antigravity) untuk membantu melakukan perbaikan kode.
+```

@@ -16,7 +16,7 @@ class JadwalKunjungan extends Model
     protected $keyType = 'string';
 
     protected $fillable = [
-        'id_jadwal', 'kode_jadwal', 'nama_pengunjung', 'tanggal_kunjungan', 'jenis_id', 'catatan',
+        'kode_jadwal', 'nama_pengunjung', 'tanggal_kunjungan', 'jenis_id', 'catatan',
     ];
 
     protected $casts = [
@@ -26,5 +26,10 @@ class JadwalKunjungan extends Model
     public function detailJenis(): BelongsTo
     {
         return $this->belongsTo(JenisKunjungan::class, 'jenis_id', 'id_jenis');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by', 'id');
     }
 }

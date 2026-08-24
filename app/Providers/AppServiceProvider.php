@@ -13,6 +13,6 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        //
+        \App\Models\JadwalKunjungan::observe(\App\Observers\JadwalKunjunganObserver::class);
     }
 }

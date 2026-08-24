@@ -15,17 +15,17 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::post('/login', [AuthenticationController::class, 'login']);
+Route::post('/login', [AuthenticationController::class, 'login'])->middleware('throttle:5,1');
 
 Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/logout', [AuthenticationController::class, 'logout']);
+    Route::post('/logout', [AuthenticationController::class, 'logout']);
 
     Route::post('/jadwal-kunjungan', [JadwalKunjunganController::class, 'createJadwalKunjungan']);
     Route::get('/jadwal-kunjungan', [JadwalKunjunganController::class, 'getJadwalKunjungan']);
     Route::get('/jadwal-kunjungan/{id}', [JadwalKunjunganController::class, 'getJadwalKunjunganbyID']);
-    Route::patch('/jadwal-kunjungan-update/{id}', [JadwalKunjunganController::class, 'updateJadwalKunjungan']);
+    Route::patch('/jadwal-kunjungan/{id}', [JadwalKunjunganController::class, 'updateJadwalKunjungan']);
 
     Route::middleware(['level:SUPERVISOR'])->group(function () {
-        Route::delete('/jadwal-kunjungan-delete/{id}', [JadwalKunjunganController::class, 'deleteJadwalKunjungan']);
+        Route::delete('/jadwal-kunjungan/{id}', [JadwalKunjunganController::class, 'deleteJadwalKunjungan']);
     });
 });

@@ -17,7 +17,7 @@ class User extends Authenticatable
     protected $keyType = 'string';
 
     protected $fillable = [
-        'id', 'username', 'password', 'fullname', 'level_id',
+        'id', 'username', 'password', 'fullname',
     ];
 
     protected $hidden = [
